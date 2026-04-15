@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botanical Wonders - Plant Encyclopedia</title>
+    <style>
+        :root {
+            --primary-green: #3a7d44;
+            --secondary-green: #6a9a6e;
+            --light-green: #b8d8c0;
+            --lavender: #967bb6;
+            --lily: #f5f5f5;
+            --gladiolus: #db5e57;
+            --orchid: #d4d9e6;
+            --text-dark: #333;
+            --text-light: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0.5rem 1rem;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .plant-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .plant-image {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .plant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .plant-card:hover .plant-image img {
+            transform: scale(1.1);
+        }
+
+        .plant-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .plant-name {
+            color: var(--primary-green);
+            margin-bottom: 0.2rem;
+            font-size: 1.6rem;
+        }
+
+        .plant-latin {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1rem;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 0.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-green);
+            border-bottom: 3px solid var(--primary-green);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            font-size: 0.95rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content ul {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .tab-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--primary-green);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            nav ul { padding: 0.5rem; }
+            .plants-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <h1>Botanical Wonders</h1>
+        <p>Jelajahi keajaiban dan rahasia dunia flora yang mempesona</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#lavender">Lavender</a></li>
+            <li><a href="#lily">Lily of the Valley</a></li>
+            <li><a href="#gladiolus">Gladiolus</a></li>
+            <li><a href="#orchid">White Egret Orchid</a></li>
+            <li><a href="#catnip">Catnip</a></li>
+            <li><a href="#moonflower">Moonflower</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="plants-grid">
+            
+            <div class="plant-card" id="lavender">
+                <div class="plant-image">
+                    <img src="https://enesis.com/wp-content/uploads/manfaat-bunga-lavender.webp" alt="Lavender" />
+                </div>
+                <div class="plant-info">
+                    <h2 class="plant-name">Lavender</h2>
+                    <span class="plant-latin">Lavandula</span>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'lavender-def')">Definisi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lavender-fact')">Fakta</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lavender-care')">Rawat</button>
+                    </div>
+                    <div id="lavender-def" class="tab-content active">
+                        <p>Tanaman aromatik asli Mediterania yang dikenal dengan bunga ungu dan wangi menenangkan. Sering digunakan dalam aromaterapi dan kuliner.</p>
+                    </div>
+                    <div id="lavender-fact" class="tab-content">
+                        <ul>
+                            <li>Namanya berasal dari Latin "lavare" (mencuci).</li>
+                            <li>Aromanya dapat membantu meredakan stres.</li>
+                            <li>Terdapat lebih dari 45 spesies berbeda.</li>
+                        </ul>
+                    </div>
+                    <div id="lavender-care" class="tab-content">
+                        <ul>
+                            <li><strong>Cahaya:</strong> Matahari penuh.</li>
+                            <li><strong>Air:</strong> Saat tanah kering.</li>
+                            <li><strong>Tanah:</strong> Drainase baik.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plant-card" id="lily">
+                <div class="plant-image">
+                    <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:350,cw:900,ch:900,q:80,w:900/Vi7uHzJgpVQH9JkCQU5rMR.jpg" alt="Lily of the Valley" />
+                </div>
+                <div class="plant-info">
+                    <h2 class="plant-name">Lily of the Valley</h2>
+                    <span class="plant-latin">Convallaria majalis</span>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'lily-def')">Definisi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lily-fact')">Fakta</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lily-care')">Rawat</button>
+                    </div>
+                    <div id="lily-def" class="tab-content active">
+                        <p>Bunga hutan yang berbentuk lonceng putih kecil. Memiliki aroma sangat manis namun seluruh bagiannya bersifat toksik.</p>
+                    </div>
+                    <div id="lily-fact" class="tab-content">
+                        <ul>
+                            <li>Bunga nasional Finlandia.</li>
+                            <li>Simbol keberuntungan dan kebahagiaan.</li>
+                            <li>Sering digunakan dalam buket pernikahan kerajaan.</li>
+                        </ul>
+                    </div>
+                    <div id="lily-care" class="tab-content">
+                        <ul>
+                            <li><strong>Cahaya:</strong> Teduh/Parsial.</li>
+                            <li><strong>Air:</strong> Jaga kelembapan tanah.</li>
+                            <li><strong>Suhu:</strong> Lingkungan sejuk.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plant-card" id="gladiolus">
+                <div class="plant-image">
+                    <img src="https://www.gardendesign.com/pictures/images/900x705Max/site_3/black-gladiolus-black-beauty-visions-pictures-photography_12567.jpg" alt="Gladiolus" />
+                </div>
+                <div class="plant-info">
+                    <h2 class="plant-name">Gladiolus</h2>
+                    <span class="plant-latin">Gladiolus spp.</span>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'glad-def')">Definisi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'glad-fact')">Fakta</button>
+                        <button class="tab-btn" onclick="openTab(event, 'glad-care')">Rawat</button>
+                    </div>
+                    <div id="glad-def" class="tab-content active">
+                        <p>Dikenal sebagai "Sword Lily" karena bentuk daunnya yang menyerupai pedang. Memiliki spike bunga tinggi yang dramatis.</p>
+                    </div>
+                    <div id="glad-fact" class="tab-content">
+                        <ul>
+                            <li>Simbol kekuatan karakter dan kehormatan.</li>
+                            <li>Berasal dari Afrika Selatan dan Mediterania.</li>
+                            <li>Bunga khas untuk ulang tahun pernikahan ke-40.</li>
+                        </ul>
+                    </div>
+                    <div id="glad-care" class="tab-content">
+                        <ul>
+                            <li><strong>Cahaya:</strong> Matahari penuh.</li>
+                            <li><strong>Support:</strong> Butuh penyangga karena tinggi.</li>
+                            <li><strong>Air:</strong> Teratur selama pertumbuhan.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plant-card" id="orchid">
+                <div class="plant-image">
+                    <img src="https://www.thespruce.com/thmb/6MKQBvjAs7DHkVuvxXFxQ0cHs7s=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/gettyegrets-91556caca6c942ec80634a555ca75eb2.jpg" alt="White Egret Orchid" />
+                </div>
+                <div class="plant-info">
+                    <h2 class="plant-name">White Egret Orchid</h2>
+                    <span class="plant-latin">Habenaria radiata</span>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'orc-def')">Definisi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'orc-fact')">Fakta</button>
+                        <button class="tab-btn" onclick="openTab(event, 'orc-care')">Rawat</button>
+                    </div>
+                    <div id="orc-def" class="tab-content active">
+                        <p>Anggrek langka asal Jepang yang bunganya menyerupai burung kuntul putih yang sedang terbang tinggi.</p>
+                    </div>
+                    <div id="orc-fact" class="tab-content">
+                        <ul>
+                            <li>Disebut "Sagisō" di Jepang.</li>
+                            <li>Salah satu bunga paling ikonik di Asia Timur.</li>
+                            <li>Spesies yang dilindungi di habitat aslinya.</li>
+                        </ul>
+                    </div>
+                    <div id="orc-care" class="tab-content">
+                        <ul>
+                            <li><strong>Cahaya:</strong> Terang tidak langsung.</li>
+                            <li><strong>Media:</strong> Campuran Sphagnum moss.</li>
+                            <li><strong>Kelembapan:</strong> Sangat tinggi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plant-card" id="catnip">
+                <div class="plant-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHPhKJdNpYrfrLCg1FheC8ntptMAs1_MILXA&s" alt="Catnip" />
+                </div>
+                <div class="plant-info">
+                    <h2 class="plant-name">Catnip</h2>
+                    <span class="plant-latin">Nepeta cataria</span>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'cat-def')">Definisi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'cat-fact')">Fakta</button>
+                        <button class="tab-btn" onclick="openTab(event, 'cat-care')">Rawat</button>
+                    </div>
+                    <div id="cat-def" class="tab-content active">
+                        <p>Tanaman herbal dari keluarga mint yang memberikan efek euforia pada kucing namun menenangkan bagi manusia.</p>
+                    </div>
+                    <div id="cat-fact" class="tab-content">
+                        <ul>
+                            <li>Mengandung nepetalactone yang disukai kucing.</li>
+                            <li>Pengusir nyamuk alami yang sangat kuat.</li>
+                            <li>Dapat diolah menjadi teh herbal yang rileks.</li>
+                        </ul>
+                    </div>
+                    <div id="cat-care" class="tab-content">
+                        <ul>
+                            <li><strong>Cahaya:</strong> Matahari penuh.</li>
+                            <li><strong>Pertumbuhan:</strong> Sangat cepat (agresif).</li>
+                            <li><strong>Wadah:</strong> Disarankan menggunakan pot.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plant-card" id="moonflower">
+                <div class="plant-image">
+                    <img src="https://www.thespruce.com/thmb/RPCVCKGYsyNe01DeLtpTjXg8eQQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/growing-moon-flower-in-containers-4125231-06-98d620d02d8747309ac5410735195982.jpg" alt="Moonflower" />
+                </div>
+                <div class="plant-info">
+                    <h2 class="plant-name">Moonflower</h2>
+                    <span class="plant-latin">Ipomoea alba</span>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'moon-def')">Definisi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'moon-fact')">Fakta</button>
+                        <button class="tab-btn" onclick="openTab(event, 'moon-care')">Rawat</button>
+                    </div>
+                    <div id="moon-def" class="tab-content active">
+                        <p>Tanaman merambat tropis dengan bunga putih besar yang hanya mekar di malam hari dan mengeluarkan aroma harum.</p>
+                    </div>
+                    <div id="moon-fact" class="tab-content">
+                        <ul>
+                            <li>Mekar saat matahari terbenam dan layu saat fajar.</li>
+                            <li>Dibantu penyerbukannya oleh ngengat malam.</li>
+                            <li>Memiliki daun berbentuk hati yang indah.</li>
+                        </ul>
+                    </div>
+                    <div id="moon-care" class="tab-content">
+                        <ul>
+                            <li><strong>Cahaya:</strong> Matahari penuh (siang hari).</li>
+                            <li><strong>Media:</strong> Teralis atau pagar untuk merambat.</li>
+                            <li><strong>Air:</strong> Jaga kelembapan tanah.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Botanical Wonders | Plant Encyclopedia</p>
+        <p>Created by Rahmat Taufik Akbar</p>
+    </footer>
+
+    <script>
+        // Fungsi Tab yang telah diperbaiki untuk mendukung banyak kartu
+        function openTab(evt, tabId) {
+            // Cari kontainer kartu terdekat
+            const card = evt.currentTarget.closest('.plant-card');
+            
+            // Sembunyikan semua tab-content di DALAM kartu tersebut
+            const tabContents = card.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Matikan semua tab-btn di DALAM kartu tersebut
+            const tabButtons = card.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Tampilkan tab yang dipilih dan aktifkan tombolnya
+            card.querySelector(`#${tabId}`).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
